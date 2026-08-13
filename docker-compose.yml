@@ -19,9 +19,9 @@ services:
     image: mariadb:11
     environment:
       MARIADB_ROOT_PASSWORD: root
-      MARIADB_DATABASE: trial1
-      MARIADB_USER: trial1
-      MARIADB_PASSWORD: trial1
+      MARIADB_DATABASE: trial3
+      MARIADB_USER: trial3
+      MARIADB_PASSWORD: trial3
     volumes:
       - db_data:/var/lib/mysql
 
