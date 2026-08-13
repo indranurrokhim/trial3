@@ -5,7 +5,8 @@ services:
       context: .
       dockerfile: docker/php/Dockerfile
     volumes:
-      - ./src:/var/www/html
+    - ./src:/var/www/html
+    - laravel_storage:/var/www/html/storage
 
   web:
     image: nginx:latest
@@ -18,10 +19,10 @@ services:
   db:
     image: mariadb:11
     environment:
-      MARIADB_ROOT_PASSWORD: root
-      MARIADB_DATABASE: trial3
-      MARIADB_USER: trial3
-      MARIADB_PASSWORD: trial3
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${DB_DATABASE}
+      MARIADB_USER: ${DB_USERNAME}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
     volumes:
       - db_data:/var/lib/mysql
 
@@ -36,3 +37,4 @@ services:
 
 volumes:
   db_data:
+  laravel_storage:

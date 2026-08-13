@@ -1,12 +1,8 @@
-# OS
-.DS_Store
-Thumbs.db
-
-# VS Code
-.vscode/settings.json
-
-# Environment
 .env
+.env.*
+!.env.example
 
-# Logs
-*.log
+src/.env
+src/vendor/
+src/node_modules/
+src/storage/logs/*
